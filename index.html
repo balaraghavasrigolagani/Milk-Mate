@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MilkMate — Fresh Milk. Honest Records. Happy Homes.</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('milkmate_theme_v1');
+        if (!t) {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+  <div class="login-page" id="login-page-root">
+    <!-- Sharp Farm Background with Ken Burns & Parallax -->
+    <div class="login-bg-layer" id="login-bg-layer" aria-hidden="true"></div>
+    <div class="login-sun-glow" aria-hidden="true"></div>
+    <div class="login-scrim" aria-hidden="true"></div>
+
+    <!-- Floating Leaf & Pollen Particles (10 inline SVG / CSS particles) -->
+    <div class="login-particles" aria-hidden="true">
+      <svg class="particle" style="left:8%;top:18%;width:16px;height:16px;--dur:13s;--delay:-2s;" viewBox="0 0 24 24" fill="currentColor"><path d="M17 4C9 4 5 10 5 18c8 0 14-4 14-12Z"/></svg>
+      <svg class="particle" style="left:22%;top:62%;width:14px;height:14px;--dur:16s;--delay:-5s;" viewBox="0 0 24 24" fill="currentColor"><path d="M17 4C9 4 5 10 5 18c8 0 14-4 14-12Z"/></svg>
+      <svg class="particle" style="left:46%;top:32%;width:13px;height:13px;--dur:14s;--delay:-1s;" viewBox="0 0 24 24" fill="currentColor"><path d="M17 4C9 4 5 10 5 18c8 0 14-4 14-12Z"/></svg>
+      <svg class="particle" style="left:15%;top:42%;width:12px;height:12px;--dur:18s;--delay:-7s;" viewBox="0 0 24 24" fill="currentColor"><path d="M17 4C9 4 5 10 5 18c8 0 14-4 14-12Z"/></svg>
+      <span class="particle pollen" style="left:29%;top:45%;--dur:11s;--delay:-3s;"></span>
+      <span class="particle pollen" style="left:38%;top:28%;--dur:15s;--delay:-6s;"></span>
+      <span class="particle pollen" style="left:52%;top:54%;--dur:12s;--delay:-4s;"></span>
+      <span class="particle pollen" style="left:11%;top:74%;--dur:17s;--delay:-8s;"></span>
+      <span class="particle pollen" style="left:42%;top:68%;--dur:13s;--delay:-2s;"></span>
+      <span class="particle pollen" style="left:59%;top:36%;--dur:16s;--delay:-9s;"></span>
+    </div>
+
+    <!-- Subtle Bottom-Right Milk Splash Accent -->
+    <svg class="login-corner-splash" viewBox="0 0 240 140" fill="currentColor" aria-hidden="true">
+      <path d="M240 140H24c22-16 42-12 62-28 18-14 26-38 42-34 14 4 8 28 24 28 18 0 24-38 40-36 14 2 10 26 24 24 10-2 16-24 24-32v78Z" />
+      <circle cx="112" cy="54" r="5" />
+      <circle cx="164" cy="48" r="4" />
+    </svg>
+
+    <!-- Right-Anchored Liquid Glass Login Card (top: 38vh desktop) / Bottom Sheet (400px mobile) -->
+    <main class="login-stage">
+      <section class="auth-glass-card liquid-glass" id="auth-glass-card" aria-label="Sign in to MilkMate">
+        <div class="sheet-handle" aria-hidden="true"></div>
+
+        <div class="auth-card-head cascade-item cascade-1">
+          <div class="card-wordmark">
+            <div class="cow-mascot" aria-hidden="true">
+              <svg width="22" height="20" viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 10c0-3 3-5 8-5s8 2 8 5v6c0 4-3 7-8 7s-8-3-8-7v-6Z" />
+                <path d="M8 9c-3-1-5 0-5 2s2 3 4 2M24 9c3-1 5 0 5 2s-2 3-4 2" />
+                <circle cx="13" cy="12" r="1.2" fill="currentColor" />
+                <circle cx="19" cy="12" r="1.2" fill="currentColor" />
+                <path d="M12.5 18.5c1.8 1.2 5.2 1.2 7 0" />
+              </svg>
+            </div>
+            <div>
+              <strong id="auth-card-heading" style="font-family:var(--font-display);font-size:1.18rem;line-height:1.1;display:block;">MilkMate Sign In</strong>
+              <span class="muted" style="font-size:0.78rem;" id="auth-card-sub">Customer milk booklet</span>
+            </div>
+          </div>
+
+          <button id="btn-theme-toggle" type="button" class="theme-toggle" aria-label="Toggle dark mode"></button>
+        </div>
+
+        <!-- Existing Session Resume Strip -->
+        <div id="resume-session-banner" class="notice notice-info" hidden style="margin-bottom: 0.75rem; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+          <div>
+            <strong>Signed in:</strong> <span id="resume-session-name"></span>
+          </div>
+          <div style="display: flex; gap: 0.45rem;">
+            <a id="resume-session-go" href="customer.html" class="btn btn-primary btn-sm">Open</a>
+            <button id="resume-session-logout" type="button" class="btn btn-secondary btn-sm">Switch</button>
+          </div>
+        </div>
+
+        <!-- Segmented Customer / Admin Switch with Sliding Glass Pill -->
+        <div class="role-switch cascade-item cascade-2" id="role-switch" data-active="customer" role="tablist" aria-label="Account type">
+          <div class="role-switch-pill" aria-hidden="true"></div>
+          <button
+            type="button"
+            id="tab-customer"
+            class="role-tab"
+            role="tab"
+            aria-selected="true"
+            aria-controls="form-customer-login"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M9 3h6v3l2 3v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3V3Z" />
+            </svg>
+            <span>Customer</span>
+          </button>
+          <button
+            type="button"
+            id="tab-admin"
+            class="role-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="form-admin-login"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M8 3h8l1 3H7l1-3Z" />
+              <path d="M7 6h10l1 4v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9l1-4Z" />
+            </svg>
+            <span>Admin</span>
+          </button>
+        </div>
+
+        <div id="login-error" class="notice notice-danger auth-error" role="alert">
+          <span id="login-error-text"></span>
+        </div>
+
+        <!-- Customer Login Form -->
+        <form id="form-customer-login" class="login-form-pane" novalidate>
+          <div class="float-field cascade-item cascade-3" id="wrap-cust-phone">
+            <div class="float-input-box">
+              <input
+                id="cust-phone"
+                class="float-input mono"
+                type="tel"
+                inputmode="numeric"
+                maxlength="10"
+                placeholder=" "
+                autocomplete="tel"
+                required
+              />
+              <label for="cust-phone" class="float-label">10-Digit Mobile Number</label>
+              <div class="float-actions">
+                <span class="float-tick" aria-hidden="true">✓</span>
+              </div>
+            </div>
+            <span id="err-cust-phone" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="float-field cascade-item cascade-4" id="wrap-cust-pin">
+            <div class="float-input-box">
+              <input
+                id="cust-pin"
+                class="float-input mono"
+                type="password"
+                inputmode="numeric"
+                maxlength="4"
+                placeholder=" "
+                autocomplete="current-password"
+                required
+              />
+              <label for="cust-pin" class="float-label">4-Digit PIN</label>
+              <div class="float-actions">
+                <span class="float-tick" aria-hidden="true">✓</span>
+                <button type="button" class="pin-eye-btn" data-toggle-secret="cust-pin" aria-label="Show PIN">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <span id="err-cust-pin" class="field-error" role="alert"></span>
+          </div>
+
+          <button type="submit" id="btn-cust-submit" class="btn btn-primary btn-block cascade-item cascade-5">
+            Open My Milk Booklet
+          </button>
+        </form>
+
+        <!-- Admin Login Form -->
+        <form id="form-admin-login" class="login-form-pane" hidden novalidate>
+          <div class="float-field" id="wrap-admin-username">
+            <div class="float-input-box">
+              <input
+                id="admin-username"
+                class="float-input"
+                type="text"
+                placeholder=" "
+                autocomplete="username"
+                required
+              />
+              <label for="admin-username" class="float-label">Padma’s Username</label>
+              <div class="float-actions">
+                <span class="float-tick" aria-hidden="true">✓</span>
+              </div>
+            </div>
+            <span id="err-admin-username" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="float-field" id="wrap-admin-password">
+            <div class="float-input-box">
+              <input
+                id="admin-password"
+                class="float-input"
+                type="password"
+                placeholder=" "
+                autocomplete="current-password"
+                required
+              />
+              <label for="admin-password" class="float-label">Password</label>
+              <div class="float-actions">
+                <span class="float-tick" aria-hidden="true">✓</span>
+                <button type="button" class="pin-eye-btn" data-toggle-secret="admin-password" aria-label="Show password">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <span id="err-admin-password" class="field-error" role="alert"></span>
+          </div>
+
+          <button type="submit" id="btn-admin-submit" class="btn btn-primary btn-block">
+            Open Padma’s Dashboard
+          </button>
+        </form>
+
+        <!-- Try Demo Account Chips -->
+        <div class="try-demo-bar" aria-label="Try demo accounts">
+          <div class="try-demo-chips">
+            <button type="button" class="try-demo-chip fill-cust-demo" data-phone="9848000001" data-pin="1234">
+              Try demo account (Lakshmi)
+            </button>
+            <button type="button" id="fill-demo-admin" class="try-demo-chip">
+              Try demo (Padma Admin)
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Rising Milk Fill-Wipe Transition Overlay -->
+    <div id="milk-fill-wipe" class="milk-fill-wipe" aria-hidden="true"></div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

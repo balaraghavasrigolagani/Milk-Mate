@@ -1,0 +1,532 @@
+/* ==========================================================================
+   MilkMate — Liquid Glass Login Page Over assets/login-bg.png (css/index.css)
+   PART 1, PART 3, PART 4: Sharp farm background + Ken Burns drift + sun glow +
+   leaf/pollen particles + bottom-right splash + right:5vw top:38vh desktop
+   liquid glass card + 40vh cow/bottle top + bottom sheet on 400px mobile.
+   ========================================================================== */
+
+.login-page {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: clip;
+}
+
+/* Full-Viewport Sharp Farm Background Layer with Ken Burns + Parallax */
+.login-bg-layer {
+  position: fixed;
+  inset: -16px;
+  z-index: 0;
+  background-image: url('../assets/login-bg.png');
+  background-size: cover;
+  background-position: 62% center;
+  background-repeat: no-repeat;
+  transform: translate3d(var(--bg-px, 0px), var(--bg-py, 0px), 0) scale(1);
+  animation:
+    bg-fade-in 420ms ease-out both,
+    ken-burns 40s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes bg-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ken-burns {
+  0% { transform: translate3d(var(--bg-px, 0px), var(--bg-py, 0px), 0) scale(1); }
+  100% { transform: translate3d(var(--bg-px, 0px), var(--bg-py, 0px), 0) scale(1.06); }
+}
+
+/* Gentle Sun-Glow Pulse Positioned Over Farm Sunrise */
+.login-sun-glow {
+  position: fixed;
+  left: 35%;
+  top: 41%;
+  width: 340px;
+  height: 340px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 175, 0.42) 0%, rgba(255, 224, 130, 0.14) 42%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+  animation: sun-pulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes sun-pulse {
+  0% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.95); }
+  100% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+/* Soft Gradient Scrim ONLY Behind Right Card Area (Never Blurs Whole Image) */
+.login-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.28) 72%,
+    rgba(247, 246, 240, 0.52) 100%
+  );
+}
+
+/* Dark Mode Sunset Evening Overlay (~55% + warm sunset tint) */
+[data-theme="dark"] .login-scrim {
+  background:
+    radial-gradient(circle at 35% 42%, rgba(215, 118, 45, 0.3) 0%, transparent 55%),
+    linear-gradient(135deg, rgba(10, 20, 14, 0.58) 0%, rgba(16, 28, 20, 0.68) 100%);
+}
+
+/* Floating Leaf & Pollen Particles */
+.login-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  opacity: 0.68;
+  color: #56B847;
+  animation: particle-drift var(--dur, 14s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.particle.pollen {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 232, 140, 0.85);
+}
+
+@keyframes particle-drift {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.25; }
+  50% { transform: translateY(-22px) translateX(14px) rotate(18deg); opacity: 0.8; }
+  100% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.25; }
+}
+
+/* Subtle Milk-Splash Corner Accent on Load */
+.login-corner-splash {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 240px;
+  height: 140px;
+  z-index: 2;
+  pointer-events: none;
+  color: rgba(255, 255, 255, 0.85);
+  animation: splash-enter 650ms var(--ease-snappy) 150ms both;
+}
+
+[data-theme="dark"] .login-corner-splash {
+  color: rgba(235, 245, 238, 0.25);
+}
+
+@keyframes splash-enter {
+  from { opacity: 0; transform: translate(28px, 28px) scale(0.88); }
+  to { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+/* Desktop Card Anchor: right: 5vw, top: 38vh so image logo stays clear above */
+.login-stage {
+  position: relative;
+  z-index: 4;
+  min-height: 100vh;
+}
+
+.auth-glass-card {
+  position: fixed;
+  right: 5vw;
+  top: 36vh;
+  width: 400px;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(64vh - 14px);
+  overflow-y: auto;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-outer);
+  color: var(--ink);
+  animation: card-entrance 420ms var(--ease-snappy) 120ms both;
+}
+
+@keyframes card-entrance {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Staggered Field Cascade (60ms delays) */
+.cascade-item {
+  animation: field-cascade 320ms var(--ease-snappy) both;
+}
+.cascade-1 { animation-delay: 180ms; }
+.cascade-2 { animation-delay: 240ms; }
+.cascade-3 { animation-delay: 300ms; }
+.cascade-4 { animation-delay: 360ms; }
+.cascade-5 { animation-delay: 420ms; }
+
+@keyframes field-cascade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sheet-handle {
+  display: none;
+  width: 42px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(23, 35, 28, 0.25);
+  margin: 0 auto 0.75rem;
+}
+
+[data-theme="dark"] .sheet-handle {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Mobile Layout (400px, 360px, 320px): Top 40vh Bottle & Cow + Rising Glass Sheet */
+@media (max-width: 859px) {
+  .login-bg-layer {
+    inset: 0;
+    height: 48vh;
+    background-position: 35% center;
+    background-size: cover;
+    animation: bg-fade-in 380ms ease-out both;
+  }
+  .login-scrim {
+    background: linear-gradient(180deg, transparent 20%, rgba(247, 246, 240, 0.85) 45vh);
+  }
+  [data-theme="dark"] .login-scrim {
+    background: linear-gradient(180deg, rgba(10, 20, 14, 0.45) 0%, rgba(12, 21, 16, 0.92) 44vh);
+  }
+  .login-sun-glow {
+    left: 44%;
+    top: 20%;
+    width: 220px;
+    height: 220px;
+  }
+  .login-corner-splash {
+    display: none;
+  }
+  .login-stage {
+    padding-top: 38vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .auth-glass-card {
+    position: relative;
+    right: auto;
+    top: auto;
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    border-radius: 28px 28px 0 0;
+    padding: 0.75rem 1rem 1.75rem;
+  }
+  .sheet-handle {
+    display: block;
+  }
+}
+
+/* Card Header: Small Wordmark + Theme Toggle + Interactive Cow */
+.auth-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.card-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cow-mascot {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--green-tint);
+  border: 1px solid var(--green-border);
+  color: var(--green-deep);
+  display: grid;
+  place-items: center;
+  transition: transform 220ms var(--spring-bounce);
+}
+
+.auth-glass-card.cursor-near .cow-mascot {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+/* Segmented Customer / Admin Switch with Sliding Glass Pill */
+.role-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: rgba(15, 107, 58, 0.1);
+  border: 1px solid rgba(15, 107, 58, 0.18);
+  border-radius: 999px;
+  padding: 4px;
+  margin-bottom: 0.9rem;
+}
+
+[data-theme="dark"] .role-switch {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.role-switch-pill {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  bottom: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: var(--green-deep);
+  box-shadow: 0 3px 10px rgba(15, 107, 58, 0.28);
+  transition: transform 260ms var(--spring-bounce);
+  z-index: 0;
+}
+
+.role-switch[data-active="admin"] .role-switch-pill {
+  transform: translateX(100%);
+}
+
+.role-tab {
+  position: relative;
+  z-index: 1;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  transition: color 180ms ease;
+}
+
+.role-tab[aria-selected="true"] {
+  color: var(--ink-on-dark);
+}
+
+/* Form Cross-Fade + Horizontal Slide on Switch */
+.login-form-pane.slide-in-right {
+  animation: slide-from-right 240ms var(--ease-snappy);
+}
+.login-form-pane.slide-in-left {
+  animation: slide-from-left 240ms var(--ease-snappy);
+}
+
+@keyframes slide-from-right {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-from-left {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Floating-Label Inputs with Soft Green Focus Glow */
+.float-field {
+  position: relative;
+  margin-bottom: 0.85rem;
+}
+
+.float-input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.float-input {
+  width: 100%;
+  min-height: 52px;
+  padding: 1.2rem 4.6rem 0.4rem 0.95rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.92);
+  color: #17231C;
+  font-size: 1rem;
+  transition: border-color 150ms ease, box-shadow 180ms ease;
+}
+
+[data-theme="dark"] .float-input {
+  background: rgba(12, 21, 16, 0.92);
+  color: #F2EFE6;
+  border-color: var(--border-strong);
+}
+
+.float-input:focus {
+  outline: none;
+  border-color: var(--green-deep);
+  box-shadow: 0 0 0 4px rgba(15, 107, 58, 0.22);
+}
+
+.float-label {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #4A5B50;
+  pointer-events: none;
+  transition: top 160ms var(--ease-snappy), font-size 160ms var(--ease-snappy), color 160ms ease;
+}
+
+[data-theme="dark"] .float-label {
+  color: #A2B0A6;
+}
+
+.float-input:focus + .float-label,
+.float-input:not(:placeholder-shown) + .float-label {
+  top: 0.4rem;
+  transform: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--green-deep);
+}
+
+.float-actions {
+  position: absolute;
+  right: 0.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.pin-eye-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+}
+
+.float-tick {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--green-tint);
+  color: var(--green-deep);
+  border: 1px solid var(--green-border);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.float-field.is-valid .float-tick {
+  display: inline-flex;
+}
+
+.float-field.is-valid .float-input {
+  border-color: var(--green-mid);
+}
+
+.float-field.is-invalid .float-input {
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(194, 73, 48, 0.18);
+}
+
+/* Milk-Splash Ripple & Full-Screen Milk Fill-Wipe Transition */
+.splash-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: scale(0);
+  animation: milk-ripple 520ms ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes milk-ripple {
+  to { transform: scale(4.2); opacity: 0; }
+}
+
+.milk-fill-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  pointer-events: none;
+  background: var(--bg-paper);
+  transform: translateY(100%);
+  transition: transform 360ms var(--ease-snappy);
+}
+
+.milk-fill-wipe.active {
+  transform: translateY(0);
+}
+
+/* Wrong Credentials Shake */
+.auth-glass-card.is-shaking {
+  animation: card-shake 380ms ease-in-out;
+}
+
+@keyframes card-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(5px); }
+}
+
+.auth-error {
+  display: none;
+  margin-bottom: 0.75rem;
+}
+
+.auth-error.visible {
+  display: flex;
+}
+
+/* Try Demo Account Chips */
+.try-demo-bar {
+  margin-top: 0.85rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--border-strong);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.try-demo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.try-demo-chip {
+  min-height: 44px;
+  padding: 0.35rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--mustard-border);
+  background: var(--mustard-tint);
+  color: #5C3D04;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 200ms var(--spring-bounce);
+}
+
+.try-demo-chip:active {
+  transform: scale(0.95);
+}
+
+[data-theme="dark"] .try-demo-chip {
+  color: #F6D88C;
+}

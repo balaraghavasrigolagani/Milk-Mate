@@ -1,0 +1,210 @@
+/* ==========================================================================
+   MilkMate — Shared Light/Dark Theme & iOS 26 Liquid Glass Tokens (css/theme.css)
+   PART 3 & PART 4: [data-theme="light|dark"] on <html>, liquid glass variables,
+   solid fallbacks for @supports not (backdrop-filter), 250ms theme transition.
+   ========================================================================== */
+
+:root,
+[data-theme="light"] {
+  /* Core Cream & Dairy Palette */
+  --bg-paper: #F7F6F0;
+  --bg-card: #FFFFFF;
+  --bg-inset: #EFF2EC;
+  --bg-sidebar: #0F6B3A;
+  --bg-sidebar-hover: rgba(255, 255, 255, 0.14);
+
+  --ink: #17231C;
+  --ink-secondary: #3A4B40;
+  --ink-muted: #5A6B60;
+  --ink-on-dark: #FAFBF7;
+
+  /* Dairy Green, Leaf Green, Sky Blue & Warm Mustard */
+  --green-deep: #0F6B3A;
+  --green-mid: #2E9B56;
+  --green-leaf: #56B847;
+  --green-hover: #0B542D;
+  --green-tint: #E5F5EC;
+  --green-border: #9BD4B4;
+
+  --sky: #1E7EC2;
+  --sky-tint: #E7F4FD;
+  --sky-border: #9CCCEE;
+
+  --mustard: #C98B1B;
+  --mustard-bright: #EAB243;
+  --mustard-tint: #FDF3DC;
+  --mustard-border: #E8C77B;
+
+  --terracotta: #C24930;
+  --terracotta-hover: #9C3621;
+  --terracotta-tint: #FCECE8;
+  --terracotta-border: #E9A799;
+
+  --slate-tint: #ECEEE9;
+  --slate-border: #C7CDC4;
+  --border-ledger: #DDE3DA;
+  --border-strong: #C2CCC0;
+
+  /* iOS 26 Liquid Glass Variables (Floating Layers Only) */
+  --glass-bg: rgba(255, 255, 255, 0.56);
+  --glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --glass-fallback: rgba(250, 252, 248, 0.96);
+  --glass-blur: blur(20px) saturate(160%) brightness(1.05);
+  --glass-edge-top: rgba(255, 255, 255, 0.85);
+  --glass-edge-bottom: rgba(15, 107, 58, 0.14);
+  --glass-sheen: linear-gradient(165deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0) 48%);
+  --glass-shadow:
+    0 1px 2px rgba(10, 38, 20, 0.08),
+    0 14px 36px rgba(10, 38, 20, 0.14);
+
+  /* Radii & Motion */
+  --radius-outer: 28px;
+  --radius-inner: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --tap-min: 48px;
+  --spring-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --shadow-card: 0 1px 3px rgba(15, 45, 25, 0.05), 0 4px 14px rgba(15, 45, 25, 0.04);
+  --shadow-floating: 0 8px 26px rgba(12, 38, 22, 0.15);
+
+  /* Typography */
+  --font-display: 'Baloo 2', 'Fredoka', system-ui, sans-serif;
+  --font-script: 'Caveat', Georgia, cursive;
+  --font-body: 'DM Sans', 'Mukta', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Deep Green-Black Dairy Dark Mode */
+[data-theme="dark"] {
+  --bg-paper: #0C1510;
+  --bg-card: #132018;
+  --bg-inset: #1A2B21;
+  --bg-sidebar: #0A3C21;
+  --bg-sidebar-hover: rgba(255, 255, 255, 0.12);
+
+  --ink: #F2EFE6;
+  --ink-secondary: #D0D7CE;
+  --ink-muted: #98A79C;
+  --ink-on-dark: #0A1610;
+
+  --green-deep: #5AC088;
+  --green-mid: #47A773;
+  --green-leaf: #68C458;
+  --green-hover: #73CE9C;
+  --green-tint: #173022;
+  --green-border: #2F6045;
+
+  --sky: #6BB6E8;
+  --sky-tint: #152837;
+  --sky-border: #305975;
+
+  --mustard: #DEA53E;
+  --mustard-bright: #EBB85B;
+  --mustard-tint: #2F2513;
+  --mustard-border: #6D5624;
+
+  --terracotta: #E07D66;
+  --terracotta-hover: #EE9783;
+  --terracotta-tint: #341E1A;
+  --terracotta-border: #733B30;
+
+  --slate-tint: #1D2922;
+  --slate-border: #3B4C41;
+  --border-ledger: #26382D;
+  --border-strong: #395142;
+
+  /* Dark Liquid Glass */
+  --glass-bg: rgba(18, 28, 22, 0.56);
+  --glass-bg-strong: rgba(18, 28, 22, 0.78);
+  --glass-fallback: rgba(18, 28, 22, 0.95);
+  --glass-blur: blur(20px) saturate(160%) brightness(1.02);
+  --glass-edge-top: rgba(255, 255, 255, 0.24);
+  --glass-edge-bottom: rgba(0, 0, 0, 0.35);
+  --glass-sheen: linear-gradient(165deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 48%);
+  --glass-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.32),
+    0 16px 38px rgba(0, 0, 0, 0.45);
+
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.32);
+  --shadow-floating: 0 12px 30px rgba(0, 0, 0, 0.52);
+}
+
+/* Smooth 250ms Theme Change Transition ONLY after user interacts (no flash on load) */
+html.theme-animate,
+html.theme-animate body,
+html.theme-animate .card,
+html.theme-animate .liquid-glass,
+html.theme-animate .input,
+html.theme-animate .select,
+html.theme-animate .textarea,
+html.theme-animate .btn,
+html.theme-animate .badge {
+  transition:
+    background-color 250ms ease,
+    color 250ms ease,
+    border-color 250ms ease,
+    box-shadow 250ms ease !important;
+}
+
+/* ==========================================================================
+   iOS 26 "Liquid Glass" Surface Class (Floating Layers Only)
+   ========================================================================== */
+.liquid-glass {
+  position: relative;
+  background: var(--glass-fallback);
+  border: 1px solid var(--glass-edge-bottom);
+  border-top-color: var(--glass-edge-top);
+  border-left-color: var(--glass-edge-top);
+  box-shadow: var(--glass-shadow);
+}
+
+@supports (backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px)) {
+  .liquid-glass {
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+  .liquid-glass-strong {
+    background: var(--glass-bg-strong);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-sheen);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.liquid-glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dark Mode Surface Adjustments for Solid Forms & Tables */
+[data-theme="dark"] .input,
+[data-theme="dark"] .select,
+[data-theme="dark"] .textarea,
+[data-theme="dark"] .table-wrap {
+  background: #101B15;
+  color: var(--ink);
+}
+
+[data-theme="dark"] .btn-accent,
+[data-theme="dark"] .badge-pending,
+[data-theme="dark"] .badge-partial,
+[data-theme="dark"] .badge-upcoming,
+[data-theme="dark"] .notice-warn {
+  color: #F6D88C;
+}
+
+[data-theme="dark"] .btn-primary {
+  color: #0A1610;
+}

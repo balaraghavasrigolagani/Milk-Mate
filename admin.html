@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Padma’s Dairy Desk — MilkMate Admin</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('milkmate_theme_v1');
+        if (!t) {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="admin-layout" id="admin-layout">
+    <!-- Deep Dairy Green Sidebar (Desktop) -> 5-Item Liquid Glass Bottom Bar (Mobile) -->
+    <aside class="admin-sidebar no-print" aria-label="Admin navigation">
+      <div>
+        <div class="sidebar-brand">
+          <div class="sidebar-brand-left">
+            <div style="width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,0.16);display:grid;place-items:center;border:1px solid rgba(255,255,255,0.28);flex-shrink:0;" aria-hidden="true">
+              <svg width="24" height="22" viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 10c0-3 3-5 8-5s8 2 8 5v6c0 4-3 7-8 7s-8-3-8-7v-6Z" />
+                <path d="M8 9c-3-1-5 0-5 2s2 3 4 2M24 9c3-1 5 0 5 2s-2 3-4 2" />
+                <circle cx="13" cy="12" r="1.2" fill="currentColor" />
+                <circle cx="19" cy="12" r="1.2" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="sidebar-brand-text">
+              <div class="sidebar-brand-title">MilkMate</div>
+              <div class="sidebar-brand-sub">Fresh Milk. Honest Records.</div>
+            </div>
+          </div>
+          <button id="btn-collapse-sidebar" type="button" class="sidebar-collapse-btn" aria-label="Collapse sidebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+        </div>
+
+        <nav class="admin-nav" role="tablist" aria-label="Dashboard sections">
+          <!-- Primary 4 Tabs (Shown on Mobile & Desktop) -->
+          <button type="button" class="admin-nav-btn" role="tab" data-panel="dashboard" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" class="admin-nav-btn" role="tab" data-panel="deliveries" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17 12 10h4l2.5 7M12 10 9.5 7H7.5"/></svg>
+            <span>Deliveries</span>
+          </button>
+          <button type="button" class="admin-nav-btn" role="tab" data-panel="customers" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+            <span>Customers</span>
+          </button>
+          <button type="button" class="admin-nav-btn" role="tab" data-panel="billing" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></svg>
+            <span>Billing</span>
+          </button>
+
+          <!-- Mobile 5th Item: More Sheet -->
+          <button type="button" class="admin-nav-btn mobile-only-nav" id="btn-mobile-more">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg>
+            <span>More</span>
+          </button>
+
+          <!-- Desktop Secondary Tabs (Moved to More Sheet on Mobile) -->
+          <button type="button" class="admin-nav-btn desktop-only-nav" role="tab" data-panel="requests" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>Holidays</span>
+          </button>
+          <button type="button" class="admin-nav-btn desktop-only-nav" role="tab" data-panel="payments" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            <span>Payments</span>
+          </button>
+          <button type="button" class="admin-nav-btn desktop-only-nav" role="tab" data-panel="disputes" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+            <span>Issues</span>
+            <span id="nav-disputes-count" class="nav-count-pill" hidden>0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div>
+        <!-- Sidebar Decorative Glass of Milk SVG -->
+        <div class="sidebar-art" aria-hidden="true">
+          <svg width="68" height="58" viewBox="0 0 72 60" fill="none">
+            <path d="M10 52 Q 36 42, 62 52" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M24 12 H48 L45 48 A4 4 0 0 1 41 51 H31 A4 4 0 0 1 27 48 Z" fill="rgba(255,255,255,0.22)" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M25.5 24 Q 36 21, 46.5 24 L45 48 A4 4 0 0 1 41 51 H31 A4 4 0 0 1 27 48 Z" fill="rgba(255,255,255,0.85)"/>
+            <path d="M16 44 C12 36, 18 32, 22 39" stroke="#68C458" stroke-width="2" stroke-linecap="round"/>
+            <path d="M56 44 C60 36, 54 32, 50 39" stroke="#68C458" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="sidebar-footer">
+          <button id="btn-reset-demo" type="button" class="btn btn-secondary btn-sm">Reset Demo Data</button>
+          <button id="btn-admin-logout" type="button" class="btn btn-accent btn-sm">Logout</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="admin-workspace">
+      <!-- Floating Liquid Glass Welcome Header -->
+      <header class="admin-topbar liquid-glass no-print">
+        <div class="topbar-welcome">
+          <div style="width:42px;height:42px;border-radius:14px;background:var(--green-tint);color:var(--green-deep);border:1px solid var(--green-border);display:grid;place-items:center;flex-shrink:0;" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 4C9 4 5 10 5 18c8 0 14-4 14-12Z"/><path d="M5 18c4-4 8-7 12-10"/></svg>
+          </div>
+          <div>
+            <h1 id="admin-greeting-title" style="font-size: 1.32rem; margin-bottom: 0.05rem;">Welcome back, Padma!</h1>
+            <div id="admin-greeting-sub" class="muted">Let’s keep the milk flowing for happy homes.</div>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <span id="admin-date-chip" class="date-chip mono">11-12-2026</span>
+          <button id="btn-theme-toggle" type="button" class="theme-toggle" aria-label="Toggle dark mode"></button>
+          <div class="profile-pill">
+            <span class="profile-avatar" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>
+            </span>
+            <span>Padma • Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== PANEL 0: DASHBOARD OVERVIEW ==================== -->
+      <section id="panel-dashboard" class="admin-panel active" role="tabpanel">
+        <!-- 5 Tappable Stat Cards (Animated Count-Up + Jump to Filtered View) -->
+        <div class="stat-cards-5" aria-label="Business summary cards">
+          <button type="button" class="stat-card-btn tint-green" data-jump-panel="customers" data-jump-filter="all">
+            <div class="stat-icon-circle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+            <div class="stat-val num" id="stat-customers" data-count="0">0</div>
+            <div class="stat-lbl">Total Customers</div>
+          </button>
+
+          <button type="button" class="stat-card-btn tint-sky" data-jump-panel="deliveries">
+            <div class="stat-icon-circle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6v3l2 3v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3V3Z"/></svg>
+            </div>
+            <div class="stat-val num" id="stat-today-litres" data-count="0">0 L</div>
+            <div class="stat-lbl">Today’s Delivery</div>
+          </button>
+
+          <button type="button" class="stat-card-btn tint-green" data-jump-panel="deliveries" data-route-jump="delivered">
+            <div class="stat-icon-circle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12M6 8h12M13 3c3 0 4 5 0 7H6l7 11"/></svg>
+            </div>
+            <div class="stat-val num" id="stat-today-rev" data-count="0">₹0</div>
+            <div class="stat-lbl">Today’s Revenue</div>
+          </button>
+
+          <button type="button" class="stat-card-btn tint-mustard" data-jump-panel="payments">
+            <div class="stat-icon-circle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            </div>
+            <div class="stat-val num" id="stat-pending-pay" data-count="0">₹0</div>
+            <div class="stat-lbl">Pending Payments</div>
+          </button>
+
+          <button type="button" class="stat-card-btn tint-terracotta" data-jump-panel="requests">
+            <div class="stat-icon-circle" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <div class="stat-val num" id="stat-holiday-reqs" data-count="0">0</div>
+            <div class="stat-lbl">Holiday Requests</div>
+          </button>
+        </div>
+
+        <!-- Business Overview SVG Area Chart + Recent Activity Feed -->
+        <div class="dash-grid-main">
+          <article class="card">
+            <div class="card-header" style="flex-wrap:wrap;">
+              <h2 class="card-title h-wavy">Business Overview</h2>
+              <div class="filter-chips" role="group" aria-label="Chart range">
+                <button type="button" class="filter-chip" id="chart-range-week" aria-pressed="true">This Week</button>
+                <button type="button" class="filter-chip" id="chart-range-month" aria-pressed="false">This Month</button>
+              </div>
+            </div>
+            <div class="overview-chart-wrap">
+              <div id="overview-tooltip" class="chart-tooltip" role="status"></div>
+              <svg id="overview-svg" class="overview-svg" viewBox="0 0 560 200" aria-label="Revenue & Litres overview chart"></svg>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Recent Activity</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-view-all-issues">Issues</button>
+            </div>
+            <div id="dash-recent-activity" class="activity-feed"></div>
+          </article>
+        </div>
+
+        <!-- Top Customers by Litres + Pure Milk Banner -->
+        <div class="dash-grid-sub">
+          <article class="card">
+            <div class="card-header">
+              <h2 class="card-title">Top Customers by Litres</h2>
+              <button type="button" class="btn btn-secondary btn-sm" data-jump-panel="customers">View All</button>
+            </div>
+            <div id="dash-top-customers" class="top-cust-bars"></div>
+          </article>
+
+          <article class="pasture-banner">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.75rem;">
+              <div>
+                <div class="tagline-script" style="font-size:1.55rem;">Pure Milk... Happy Homes.</div>
+                <p id="dash-banner-copy" class="muted" style="margin-top:0.25rem;"></p>
+              </div>
+              <!-- Cow peeking from card corner -->
+              <svg width="56" height="44" viewBox="0 0 40 32" fill="none" stroke="var(--green-deep)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 14c0-4 4-7 10-7s10 3 10 7v8H8v-8Z"/>
+                <path d="M8 13c-3-1-5 0-5 2s2 3 4 2M28 13c3-1 5 0 5 2s-2 3-4 2"/>
+                <circle cx="14" cy="15" r="1.3" fill="currentColor"/>
+                <circle cx="22" cy="15" r="1.3" fill="currentColor"/>
+                <path d="M14 20c2 1 6 1 8 0"/>
+              </svg>
+            </div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-banner-open-route">Open Today’s Route</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-banner-open-bills">Check Weekly Locks</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== PANEL 1: TODAY'S DELIVERIES ==================== -->
+      <section id="panel-deliveries" class="admin-panel" role="tabpanel">
+        <!-- Today's Load + Progress Ring + Filling Milk Can -->
+        <div class="load-banner">
+          <div class="load-banner-left">
+            <!-- SVG Progress Ring -->
+            <svg width="64" height="64" viewBox="0 0 64 64" aria-label="Delivery progress ring">
+              <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6" />
+              <circle id="today-progress-ring" cx="32" cy="32" r="26" fill="none" stroke="#EAB243" stroke-width="6" stroke-linecap="round" transform="rotate(-90 32 32)" stroke-dasharray="163.36" stroke-dashoffset="163.36" style="transition: stroke-dashoffset 450ms ease;" />
+              <text id="today-ring-text" x="32" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">0%</text>
+            </svg>
+
+            <!-- Steel Milk Can Filling SVG -->
+            <svg id="today-can-svg" class="load-can-svg" viewBox="0 0 56 70" aria-hidden="true">
+              <defs>
+                <clipPath id="can-body-clip">
+                  <path d="M12 18 H44 L47 30 V60 A5 5 0 0 1 42 65 H14 A5 5 0 0 1 9 60 V30 Z" />
+                </clipPath>
+              </defs>
+              <rect x="18" y="6" width="20" height="7" rx="2" fill="none" stroke="#EAB243" stroke-width="2" />
+              <path d="M12 18 H44 L47 30 V60 A5 5 0 0 1 42 65 H14 A5 5 0 0 1 9 60 V30 Z" fill="rgba(255,255,255,0.12)" stroke="#FAFBF7" stroke-width="2" />
+              <g clip-path="url(#can-body-clip)">
+                <rect id="today-can-fill-rect" x="8" y="65" width="40" height="0" fill="#FAFBF7" style="transition: y 450ms ease, height 450ms ease;" />
+              </g>
+            </svg>
+
+            <div>
+              <div style="font-size: 0.8rem; opacity: 0.88; font-weight: 700;">TODAY’S VEHICLE LOAD</div>
+              <h2 id="today-load-litres" class="num">0 L</h2>
+              <div id="today-load-breakdown" class="load-sub"></div>
+            </div>
+          </div>
+
+          <button id="btn-mark-all-delivered" type="button" class="btn btn-accent btn-sm">
+            ✓ Mark All Delivered
+          </button>
+        </div>
+
+        <!-- Route Search Pill & Status Chips -->
+        <div class="card" style="padding:0.85rem;">
+          <div class="toolbar-row">
+            <div class="search-pill-wrap">
+              <svg class="search-pill-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <label for="route-search-input" class="sr-only">Filter today's route</label>
+              <input id="route-search-input" class="input" type="search" placeholder="Search home or street…" />
+            </div>
+            <div id="route-filter-chips" class="filter-chips" role="group" aria-label="Route filter">
+              <button type="button" class="filter-chip" data-route-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-chip" data-route-filter="pending" aria-pressed="false">Pending</button>
+              <button type="button" class="filter-chip" data-route-filter="delivered" aria-pressed="false">Delivered</button>
+              <button type="button" class="filter-chip" data-route-filter="skipped" aria-pressed="false">Missed</button>
+              <button type="button" class="filter-chip" data-route-filter="holiday" aria-pressed="false">Paused</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="today-route-list" class="route-list"></div>
+      </section>
+
+      <!-- ==================== PANEL 2: CUSTOMERS (50 HOMES) ==================== -->
+      <section id="panel-customers" class="admin-panel" role="tabpanel">
+        <div class="card">
+          <div class="toolbar-row" style="margin-bottom: 0.75rem;">
+            <div class="search-pill-wrap">
+              <svg class="search-pill-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+              <label for="cust-search-input" class="sr-only">Search customers</label>
+              <input id="cust-search-input" class="input" type="search" placeholder="Search 50 homes by name, flat, or phone…" />
+            </div>
+            <button id="btn-add-customer" type="button" class="btn btn-primary">+ Add Customer</button>
+          </div>
+
+          <div id="cust-filter-chips" class="filter-chips" style="margin-bottom: 0.9rem;" role="group" aria-label="Customer filter">
+            <button type="button" class="filter-chip" data-cust-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-chip" data-cust-filter="pending" aria-pressed="false">Pending</button>
+            <button type="button" class="filter-chip" data-cust-filter="overdue" aria-pressed="false">Overdue</button>
+            <button type="button" class="filter-chip" data-cust-filter="holiday" aria-pressed="false">Paused</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Route</th>
+                  <th>Customer</th>
+                  <th>Qty &amp; Rate</th>
+                  <th>Payment</th>
+                  <th>PIN</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-customers-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="customers-pagination" class="pagination-bar"></div>
+        </div>
+      </section>
+
+      <!-- ==================== PANEL 3: HOLIDAY & QUANTITY REQUESTS ==================== -->
+      <section id="panel-requests" class="admin-panel" role="tabpanel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title h-wavy">Holiday &amp; Quantity Requests</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Type</th>
+                  <th>Effective Dates</th>
+                  <th>Detail</th>
+                  <th>Note</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="admin-requests-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PANEL 4: MONTHLY BILLING & WEEKLY LOCKS ==================== -->
+      <section id="panel-billing" class="admin-panel" role="tabpanel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Unconfirmed Weekly Statements</h2>
+          </div>
+          <div id="admin-unconfirmed-weeks" class="activity-feed"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="flex-wrap:wrap;">
+            <h2 class="card-title h-wavy">Monthly Billing Ledger</h2>
+            <button id="btn-print-all-bills" type="button" class="btn btn-secondary btn-sm">Print All Bills</button>
+          </div>
+
+          <div class="toolbar-row" style="margin-bottom: 1rem;">
+            <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+              <label for="admin-bill-month" style="font-weight: 700;">Billing Month:</label>
+              <select id="admin-bill-month" class="select" style="width: auto;"></select>
+            </div>
+            <button id="btn-generate-all-bills" type="button" class="btn btn-primary">
+              Generate All Monthly Bills
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Litres</th>
+                  <th>Total Bill</th>
+                  <th>Paid</th>
+                  <th>Balance</th>
+                  <th>Weekly Lock</th>
+                  <th>Pay Status</th>
+                  <th>Share / Print</th>
+                </tr>
+              </thead>
+              <tbody id="admin-bills-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PANEL 5: MULTI-MODE PAYMENTS & PASSBOOK ==================== -->
+      <section id="panel-payments" class="admin-panel" role="tabpanel">
+        <div id="admin-pay-summary-strip" class="stat-cards-5" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr));"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Collected Today by Mode</h2>
+            <strong id="admin-today-collected-total" class="mono">₹0</strong>
+          </div>
+          <div id="admin-today-by-mode" style="display:flex;flex-wrap:wrap;gap:0.5rem;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="flex-wrap:wrap;">
+            <h2 class="card-title h-wavy">Customer Balances, Ageing &amp; Passbooks</h2>
+            <button id="btn-open-record-payment" type="button" class="btn btn-primary btn-sm">+ Add Payment</button>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Status &amp; Ageing</th>
+                  <th>Balance Due</th>
+                  <th>Advance</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-balances-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="flex-wrap:wrap;">
+            <h2 class="card-title">Payments &amp; Receipts</h2>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+              <label for="admin-pay-filter-mode" class="sr-only">Filter by mode</label>
+              <select id="admin-pay-filter-mode" class="select" style="width:auto;min-height:44px;"></select>
+              <label for="admin-pay-filter-month" class="sr-only">Filter by month</label>
+              <select id="admin-pay-filter-month" class="select" style="width:auto;min-height:44px;"></select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Receipt #</th>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Mode &amp; Ref</th>
+                  <th>Amount</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-payments-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PANEL 6: DISPUTES & CHANGE LOG ==================== -->
+      <section id="panel-disputes" class="admin-panel" role="tabpanel">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title h-wavy">Customer Disputes</h2>
+          </div>
+          <div id="admin-disputes-list" style="display: grid; gap: 0.75rem;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Transparent Change Log (Audit Trail)</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>When</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Change</th>
+                  <th>Reason</th>
+                </tr>
+              </thead>
+              <tbody id="admin-audit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile "More" Liquid Glass Sheet -->
+  <div id="modal-mobile-more" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="more-sheet-title">
+    <div class="modal-dialog" style="max-width:400px;">
+      <div class="modal-header">
+        <h2 id="more-sheet-title" class="card-title">More Tools</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-mobile-more" aria-label="Close">✕</button>
+      </div>
+      <div style="display:grid;gap:0.55rem;">
+        <button type="button" class="btn btn-secondary btn-block" data-more-panel="payments">Payments &amp; Passbooks</button>
+        <button type="button" class="btn btn-secondary btn-block" data-more-panel="requests">Holiday &amp; Qty Requests</button>
+        <button type="button" class="btn btn-secondary btn-block" data-more-panel="disputes">Disputes &amp; Change Log</button>
+        <button type="button" class="btn btn-accent btn-block" id="btn-reset-demo-mobile">Reset Demo Data</button>
+        <button type="button" class="btn btn-danger-outline btn-block" id="btn-admin-logout-mobile">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Bill / Receipt Sheet -->
+  <section id="print-bill-sheet" class="print-bill-sheet" aria-hidden="true"></section>
+
+  <!-- Modal: Add / Edit Customer -->
+  <div id="modal-customer" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-customer-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-customer-title" class="card-title">Add Customer</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-customer" aria-label="Close">✕</button>
+      </div>
+      <form id="form-admin-customer" novalidate>
+        <input type="hidden" id="edit-cust-id" />
+        <div class="form-grid-2">
+          <div class="field" id="wrap-edit-name">
+            <label for="edit-cust-name">Full Name</label>
+            <div class="field-control-wrap">
+              <input id="edit-cust-name" class="input" type="text" placeholder="e.g. Lakshmi Reddy" required />
+              <span class="field-valid-tick" aria-hidden="true">✓</span>
+            </div>
+            <span id="err-edit-name" class="field-error" role="alert"></span>
+          </div>
+          <div class="field" id="wrap-edit-phone">
+            <label for="edit-cust-phone">10-Digit Mobile (6–9)</label>
+            <div class="field-control-wrap">
+              <input id="edit-cust-phone" class="input mono" type="tel" inputmode="numeric" maxlength="10" placeholder="9848000051" required />
+              <span class="field-valid-tick" aria-hidden="true">✓</span>
+            </div>
+            <span id="err-edit-phone" class="field-error" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="field" id="wrap-edit-email">
+          <label for="edit-cust-email">Email (Optional)</label>
+          <div class="field-control-wrap">
+            <input id="edit-cust-email" class="input" type="email" placeholder="lakshmi@example.com" />
+            <span class="field-valid-tick" aria-hidden="true">✓</span>
+          </div>
+          <span id="err-edit-email" class="field-error" role="alert"></span>
+        </div>
+
+        <div class="field" id="wrap-edit-address">
+          <label for="edit-cust-address">Address / Flat No.</label>
+          <div class="field-control-wrap">
+            <input id="edit-cust-address" class="input" type="text" placeholder="Flat 203, Sri Sai Residency" required />
+            <span class="field-valid-tick" aria-hidden="true">✓</span>
+          </div>
+          <span id="err-edit-address" class="field-error" role="alert"></span>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field" id="wrap-edit-qty">
+            <label for="edit-cust-qty">Default Litres / Day (0.5–20)</label>
+            <div class="field-control-wrap">
+              <input id="edit-cust-qty" class="input mono" type="number" step="0.5" min="0.5" max="20" required />
+              <span class="field-valid-tick" aria-hidden="true">✓</span>
+            </div>
+            <span id="err-edit-qty" class="field-error" role="alert"></span>
+          </div>
+          <div class="field" id="wrap-edit-rate">
+            <label for="edit-cust-rate">Rate per Litre (₹)</label>
+            <div class="field-control-wrap">
+              <input id="edit-cust-rate" class="input mono" type="number" step="1" min="10" max="250" required />
+              <span class="field-valid-tick" aria-hidden="true">✓</span>
+            </div>
+            <span id="err-edit-rate" class="field-error" role="alert"></span>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field" id="wrap-edit-route">
+            <label for="edit-cust-route">Route Order</label>
+            <div class="field-control-wrap">
+              <input id="edit-cust-route" class="input mono" type="number" min="1" required />
+              <span class="field-valid-tick" aria-hidden="true">✓</span>
+            </div>
+            <span id="err-edit-route" class="field-error" role="alert"></span>
+          </div>
+          <div class="field" id="wrap-edit-pin">
+            <label for="edit-cust-pin">4-Digit Login PIN</label>
+            <div class="field-control-wrap">
+              <input id="edit-cust-pin" class="input mono" type="text" inputmode="numeric" maxlength="4" placeholder="1234" required />
+              <span class="field-valid-tick" aria-hidden="true">✓</span>
+            </div>
+            <span id="err-edit-pin" class="field-error" role="alert"></span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Save Customer</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Payment -->
+  <div id="modal-payment" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-payment-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-payment-title" class="card-title">Add Payment</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-payment" aria-label="Close">✕</button>
+      </div>
+      <form id="form-admin-payment" novalidate>
+        <div class="field">
+          <label for="pay-customer-select">Customer</label>
+          <select id="pay-customer-select" class="select" required></select>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field" id="wrap-pay-amount">
+            <label for="pay-amount">Amount Received (₹)</label>
+            <div class="field-control-wrap">
+              <input id="pay-amount" class="input mono" type="number" step="0.5" min="1" required />
+              <span class="field-valid-tick" aria-hidden="true">✓</span>
+            </div>
+            <span id="err-pay-amount" class="field-error" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="pay-date">Payment Date</label>
+            <input id="pay-date" class="input" type="date" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pay-method">Payment Mode</label>
+          <select id="pay-method" class="select">
+            <option value="Cash">Cash</option>
+            <option value="UPI">UPI</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Card">Card</option>
+            <option value="Wallet">Wallet</option>
+            <option value="Advance / Prepaid">Advance / Prepaid balance</option>
+          </select>
+        </div>
+
+        <div id="pay-upi-qr-box" class="notice notice-info" hidden style="margin-bottom:1rem;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+          <div id="pay-upi-qr-svg" style="background:#FFFFFF;padding:5px;border-radius:8px;border:1px solid var(--border-strong);"></div>
+          <div>
+            <strong>Scan or open UPI app</strong>
+            <div class="muted" id="pay-upi-id-txt"></div>
+            <a id="pay-upi-link" href="#" class="btn btn-primary btn-sm" style="margin-top:0.35rem;">Open upi:// Pay Link</a>
+          </div>
+        </div>
+
+        <div id="pay-card-sim-box" class="notice" hidden style="margin-bottom:1rem;flex-direction:column;gap:0.5rem;">
+          <strong>Simulated Card Terminal</strong>
+          <div class="form-grid-2" style="width:100%;">
+            <input id="pay-card-last4" class="input mono" type="text" maxlength="4" placeholder="Last 4 digits (e.g. 4242)" />
+            <input id="pay-card-auth" class="input mono" type="text" maxlength="10" placeholder="Auth code (e.g. AUTH9812)" />
+          </div>
+        </div>
+
+        <div class="field" id="wrap-pay-ref">
+          <label for="pay-ref" id="label-pay-ref">Reference Number (8–22 alphanumeric, required for UPI / Bank)</label>
+          <div class="field-control-wrap">
+            <input id="pay-ref" class="input mono" type="text" placeholder="e.g. UPI2026123456" />
+            <span class="field-valid-tick" aria-hidden="true">✓</span>
+          </div>
+          <span id="err-pay-ref" class="field-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="pay-note">Note (optional)</label>
+          <input id="pay-note" class="input" type="text" placeholder="e.g. Collected at morning stop" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Save Payment &amp; Issue Receipt</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Customer Bank Passbook -->
+  <div id="modal-passbook" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-passbook-title">
+    <div class="modal-dialog" style="max-width: 720px;">
+      <div class="modal-header">
+        <h2 id="modal-passbook-title" class="card-title">Customer Passbook</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-passbook" aria-label="Close">✕</button>
+      </div>
+      <div id="modal-passbook-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0.5rem;margin-bottom:0.85rem;"></div>
+      <div class="table-wrap" style="max-height: 360px; overflow-y: auto;">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Debit</th>
+              <th>Credit</th>
+              <th>Balance</th>
+            </tr>
+          </thead>
+          <tbody id="modal-passbook-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Resolve Dispute -->
+  <div id="modal-dispute" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-dispute-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-dispute-title" class="card-title">Review &amp; Resolve Dispute</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-dispute" aria-label="Close">✕</button>
+      </div>
+      <div id="dispute-context-box" class="notice notice-warn" style="margin-bottom: 1rem;"></div>
+      <form id="form-resolve-dispute" novalidate>
+        <input type="hidden" id="resolve-dispute-id" />
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="resolve-status">Corrected Status</label>
+            <select id="resolve-status" class="select">
+              <option value="delivered">Delivered</option>
+              <option value="skipped">Skipped (₹0)</option>
+              <option value="holiday">Holiday (₹0)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="resolve-litres">Corrected Litres</label>
+            <input id="resolve-litres" class="input mono" type="number" step="0.5" min="0" max="20" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="resolve-rate">Rate on That Day (₹/L)</label>
+          <input id="resolve-rate" class="input mono" type="number" step="1" min="10" required />
+        </div>
+        <div class="field">
+          <label for="resolve-note">Resolution Note (visible to customer)</label>
+          <textarea id="resolve-note" class="textarea" required placeholder="e.g. Verified morning bottle tally and corrected to 1.5L."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Apply Correction &amp; Mark Resolved</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Bill Preview & Print -->
+  <div id="modal-bill-preview" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-bill-title">
+    <div class="modal-dialog" style="max-width: 680px;">
+      <div class="modal-header">
+        <h2 id="modal-bill-title" class="card-title">Customer Bill Statement</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-bill-preview" aria-label="Close">✕</button>
+      </div>
+      <div id="bill-preview-body"></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem;">
+        <button id="btn-print-bill-now" type="button" class="btn btn-primary">Download PDF / Print</button>
+        <a id="btn-share-bill-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">Share on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-Page Confirmation Modal -->
+  <div id="admin-confirm-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="admin-confirm-title">
+    <div class="modal-dialog" style="max-width: 420px;">
+      <div class="modal-header">
+        <h2 id="admin-confirm-title" class="card-title">Confirm Action</h2>
+        <button type="button" id="admin-confirm-close" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <p id="admin-confirm-msg" style="margin-bottom: 1.25rem;"></p>
+      <div style="display:flex;gap:0.65rem;justify-content:flex-end;flex-wrap:wrap;">
+        <button type="button" id="admin-confirm-cancel" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="admin-confirm-ok" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region no-print" aria-live="polite">
+    <div id="admin-toast" class="toast"></div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/billing.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

@@ -1,0 +1,750 @@
+/* ==========================================================================
+   MilkMate — Admin Dashboard Styles (css/admin.css)
+   Inspired by ref-admin-dashboard.png & ref-ui-sheet.png
+   ========================================================================== */
+
+.admin-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* Deep Dairy Green Sidebar (Desktop) -> Floating Liquid Glass Bottom Bar (Mobile) */
+.admin-sidebar {
+  position: fixed;
+  bottom: 0.65rem;
+  left: 0.65rem;
+  right: 0.65rem;
+  z-index: 65;
+  border-radius: 999px;
+  padding: 0.3rem 0.35rem;
+  background: var(--glass-fallback);
+  border: 1px solid var(--glass-edge-bottom);
+  border-top-color: var(--glass-edge-top);
+  box-shadow: var(--glass-shadow);
+}
+
+@supports (backdrop-filter: blur(20px)) or (-webkit-backdrop-filter: blur(20px)) {
+  .admin-sidebar {
+    background: var(--glass-bg-strong);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+  }
+}
+
+.sidebar-brand,
+.sidebar-footer,
+.sidebar-art,
+.sidebar-collapse-btn,
+.admin-nav-btn.desktop-only-nav {
+  display: none;
+}
+
+.admin-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.15rem;
+}
+
+.admin-nav-btn {
+  min-height: 50px;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.25rem 0.15rem;
+  position: relative;
+  transition: transform 200ms var(--spring-bounce), background-color 150ms ease, color 150ms ease;
+}
+
+.admin-nav-btn:active {
+  transform: scale(0.92);
+}
+
+.admin-nav-btn svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.admin-nav-btn[aria-selected="true"] {
+  background: var(--green-deep);
+  color: var(--ink-on-dark);
+}
+
+.nav-count-pill {
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--terracotta);
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+}
+
+@media (min-width: 920px) {
+  .admin-layout {
+    grid-template-columns: 248px 1fr;
+    transition: grid-template-columns 220ms var(--ease-snappy);
+  }
+  .admin-layout.sidebar-collapsed {
+    grid-template-columns: 80px 1fr;
+  }
+  .admin-sidebar {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    height: 100vh;
+    border-radius: 0;
+    background: var(--bg-sidebar);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: #FAFBF7;
+    border: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 1.15rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: none;
+    overflow-y: auto;
+  }
+  .sidebar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.22);
+  }
+  .sidebar-brand-left {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+  .sidebar-brand-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.1;
+  }
+  .sidebar-brand-sub {
+    font-family: var(--font-script);
+    font-size: 0.95rem;
+    color: rgba(250, 251, 247, 0.85);
+  }
+  .sidebar-collapse-btn {
+    display: inline-grid;
+    place-items: center;
+    min-width: 36px;
+    min-height: 36px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.1);
+    color: #FFFFFF;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .admin-nav-btn.desktop-only-nav,
+  .desktop-only-nav {
+    display: flex;
+  }
+  .admin-nav-btn.mobile-only-nav,
+  .mobile-only-nav {
+    display: none;
+  }
+  .admin-nav-btn {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.7rem;
+    padding: 0.65rem 0.85rem;
+    min-height: 46px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    color: rgba(250, 251, 247, 0.82);
+  }
+  .admin-nav-btn:hover {
+    background: var(--bg-sidebar-hover);
+    color: #FFFFFF;
+  }
+  .admin-nav-btn[aria-selected="true"] {
+    background: rgba(255, 255, 255, 0.18);
+    color: #FFFFFF;
+    box-shadow: inset 3px 0 0 var(--mustard-bright);
+  }
+  .nav-count-pill {
+    position: static;
+    margin-left: auto;
+  }
+  .sidebar-art {
+    display: flex;
+    justify-content: center;
+    padding: 0.6rem 0;
+    opacity: 0.9;
+  }
+  .sidebar-footer {
+    display: grid;
+    gap: 0.45rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.22);
+  }
+  .sidebar-collapsed .sidebar-brand-text,
+  .sidebar-collapsed .admin-nav-btn span:not(.nav-count-pill),
+  .sidebar-collapsed .sidebar-art,
+  .sidebar-collapsed .sidebar-footer .btn {
+    display: none;
+  }
+  .sidebar-collapsed .admin-nav-btn {
+    justify-content: center;
+    padding: 0.65rem 0.4rem;
+  }
+}
+
+/* Main Admin Workspace */
+.admin-workspace {
+  padding: 0.85rem 0.75rem 8.75rem;
+  max-width: 1200px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+@media (min-width: 920px) {
+  .admin-workspace {
+    padding: 1.25rem 1.75rem 5.5rem;
+  }
+}
+
+/* Floating Liquid Glass Top Header */
+.admin-topbar {
+  border-radius: var(--radius-outer);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.topbar-welcome {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.topbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.date-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-ledger);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.profile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.3rem 0.75rem 0.3rem 0.4rem;
+  border-radius: 999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-ledger);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.profile-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--green-tint);
+  color: var(--green-deep);
+  display: grid;
+  place-items: center;
+}
+
+/* 5 Tappable Stat Cards (ref-admin-dashboard.png inspired) */
+.stat-cards-5 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1.15rem;
+}
+
+@media (min-width: 680px) {
+  .stat-cards-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .stat-cards-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.stat-card-btn {
+  text-align: left;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-ledger);
+  border-radius: var(--radius-inner);
+  padding: 0.9rem;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  transition: transform 220ms var(--spring-bounce), border-color 150ms ease;
+}
+
+.stat-card-btn:hover {
+  border-color: var(--green-mid);
+  transform: translateY(-2px);
+}
+
+.stat-card-btn:active {
+  transform: scale(0.96);
+}
+
+.stat-card-btn.tint-green { background: var(--green-tint); border-color: var(--green-border); }
+.stat-card-btn.tint-sky { background: var(--sky-tint); border-color: var(--sky-border); }
+.stat-card-btn.tint-mustard { background: var(--mustard-tint); border-color: var(--mustard-border); }
+.stat-card-btn.tint-terracotta { background: var(--terracotta-tint); border-color: var(--terracotta-border); }
+
+.stat-icon-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-ledger);
+  display: grid;
+  place-items: center;
+  color: var(--green-deep);
+}
+
+.stat-val {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.stat-lbl {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+/* Dashboard Asymmetrical Grid (Overview Chart + Recent Activity; Top Customers + Pasture Banner) */
+.dash-grid-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.95rem;
+  margin-bottom: 0.95rem;
+}
+
+@media (min-width: 960px) {
+  .dash-grid-main {
+    grid-template-columns: 1.45fr 1fr;
+  }
+}
+
+.dash-grid-sub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.95rem;
+}
+
+@media (min-width: 860px) {
+  .dash-grid-sub {
+    grid-template-columns: 1fr 1.15fr;
+  }
+}
+
+/* Business Overview SVG Area/Line Chart */
+.overview-chart-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 0.25rem;
+}
+
+.overview-svg {
+  width: 100%;
+  height: 200px;
+  overflow: visible;
+}
+
+.chart-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -115%);
+  background: var(--green-deep);
+  color: var(--ink-on-dark);
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+.chart-tooltip.visible {
+  opacity: 1;
+}
+
+/* Recent Activity Feed */
+.activity-feed {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.activity-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.55rem 0.65rem;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-ledger);
+  border-radius: 12px;
+}
+
+.activity-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--green-tint);
+  color: var(--green-deep);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+/* Top Customers Bars */
+.top-cust-bars {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.top-bar-row {
+  display: grid;
+  grid-template-columns: minmax(105px, 140px) 1fr auto;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+}
+
+.top-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+
+.top-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--green-leaf), var(--green-deep));
+  transition: width 500ms var(--ease-snappy);
+}
+
+/* Pure Milk Pasture Banner Card */
+.pasture-banner {
+  border-radius: var(--radius-inner);
+  padding: 1.15rem;
+  background: linear-gradient(135deg, var(--green-tint) 0%, var(--sky-tint) 100%);
+  border: 1.5px solid var(--green-border);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* Admin Section Panels */
+.admin-panel {
+  display: none;
+  gap: 1rem;
+}
+
+.admin-panel.active {
+  display: grid;
+}
+
+/* Today's Load & Progress Ring Banner */
+.load-banner {
+  background: var(--bg-sidebar);
+  color: #FAFBF7;
+  border-radius: var(--radius-inner);
+  padding: 1rem 1.15rem;
+  border: 1.5px solid var(--mustard-bright);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.load-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.load-can-svg {
+  width: 54px;
+  height: 68px;
+  flex-shrink: 0;
+}
+
+.load-banner h2 {
+  color: #FFFFFF;
+  font-size: 1.65rem;
+  margin: 0;
+}
+
+.load-sub {
+  color: rgba(250, 251, 247, 0.86);
+  font-size: 0.88rem;
+}
+
+/* Fast Delivery Route Cards */
+.route-list {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.route-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-ledger);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.85rem;
+  box-shadow: var(--shadow-card);
+}
+
+.route-card.is-delivered { background: var(--green-tint); border-color: var(--green-border); }
+.route-card.is-holiday { background: var(--slate-tint); border-color: var(--slate-border); opacity: 0.76; }
+.route-card.is-skipped { background: var(--terracotta-tint); border-color: var(--terracotta-border); }
+
+.route-num {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--bg-inset);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.route-info { min-width: 0; }
+
+.route-name {
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.route-address {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.route-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem;
+}
+
+.qty-tag {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.32rem 0.6rem;
+  border-radius: 999px;
+  background: var(--mustard-tint);
+  border: 1px solid var(--mustard-border);
+  color: #5C3D04;
+}
+
+[data-theme="dark"] .qty-tag { color: #F6D88C; }
+
+@media (max-width: 600px) {
+  .route-card { grid-template-columns: auto 1fr; }
+  .route-actions { grid-column: 1 / -1; justify-content: stretch; }
+  .route-actions .btn { flex: 1; }
+}
+
+/* Morphing Search Pill */
+.search-pill-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 170px;
+}
+
+.search-pill-wrap .input {
+  border-radius: 999px;
+  padding-left: 2.35rem;
+}
+
+.search-pill-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-muted);
+  pointer-events: none;
+}
+
+/* Filter Chips & Pagination */
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filter-chip {
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 200ms var(--spring-bounce), background-color 140ms ease;
+}
+
+.filter-chip:active { transform: scale(0.94); }
+
+.filter-chip[aria-pressed="true"] {
+  background: var(--green-deep);
+  color: var(--ink-on-dark);
+  border-color: var(--green-deep);
+}
+
+.pagination-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-ledger);
+}
+
+/* Late Payment Ageing Bar (Part 6) */
+.ageing-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  width: 112px;
+  margin-top: 0.25rem;
+}
+
+.age-seg {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-inset);
+}
+
+.age-seg.active-low { background: var(--mustard-bright); }
+.age-seg.active-mid { background: #E07A3A; }
+.age-seg.active-high { background: var(--terracotta); }
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 560px) {
+  .form-grid-2 { grid-template-columns: 1fr 1fr; }
+}
+
+/* Printable Bill Sheet */
+.print-bill-sheet { display: none; }
+
+@media print {
+  .admin-layout, .modal-backdrop, .toast-region { display: none !important; }
+  .print-bill-sheet {
+    display: block !important;
+    padding: 0.5in;
+    font-family: var(--font-body);
+    color: #000000;
+    background: #FFFFFF;
+  }
+  .print-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; }
+  .print-table th, .print-table td { border: 1px solid #888888; padding: 0.4rem 0.55rem; text-align: left; }
+  .print-invoice-block { page-break-after: always; margin-bottom: 2rem; }
+  .print-invoice-block:last-child { page-break-after: auto; }
+}

@@ -1,0 +1,592 @@
+/* ==========================================================================
+   MilkMate — Customer Portal Styles (css/customer.css)
+   Warm, calm aesthetic inspired by assets/ref-ui-sheet.png + liquid glass bar
+   ========================================================================== */
+
+.customer-shell {
+  max-width: 900px;
+  margin: 0 auto;
+  padding-bottom: 6.5rem;
+}
+
+/* Floating Liquid Glass Top Header */
+.app-header {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 45;
+  margin: 0.5rem 0.65rem 0;
+  border-radius: 999px;
+  padding: 0.5rem 0.85rem;
+}
+
+.app-header-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.header-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--green-deep);
+  color: var(--ink-on-dark);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.header-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  line-height: 1.05;
+}
+
+.header-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Floating Liquid Glass Bottom Tab Bar (Mobile) -> Capsule Strip (Desktop) */
+.cust-nav {
+  position: fixed;
+  bottom: 0.65rem;
+  left: 0.65rem;
+  right: 0.65rem;
+  z-index: 60;
+  border-radius: 999px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 0.3rem;
+  gap: 0.15rem;
+}
+
+.cust-nav-btn {
+  min-height: 50px;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  padding: 0.25rem 0.1rem;
+  transition: transform 200ms var(--spring-bounce), background-color 150ms ease, color 150ms ease;
+}
+
+.cust-nav-btn:active {
+  transform: scale(0.92);
+}
+
+.cust-nav-btn svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.cust-nav-btn[aria-selected="true"] {
+  color: var(--ink-on-dark);
+  background: var(--green-deep);
+}
+
+@media (min-width: 760px) {
+  .customer-shell {
+    padding-bottom: 3rem;
+  }
+  .cust-nav {
+    position: static;
+    margin: 1rem 1rem 0;
+    border-radius: 999px;
+    padding: 0.35rem;
+    gap: 0.35rem;
+  }
+  .cust-nav-btn {
+    flex-direction: row;
+    gap: 0.45rem;
+    min-height: 46px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Main Content */
+.cust-main {
+  padding: 0.9rem 0.75rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  min-width: 0;
+}
+
+.tab-panel {
+  display: none;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.tab-panel.active {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cust-main .card,
+.stat-box,
+.profile-card-grid,
+.qty-stepper {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Asymmetrical Home Grid & Cards */
+.today-card {
+  border-left: 6px solid var(--green-deep);
+}
+
+.today-card.is-pending { border-left-color: var(--mustard); }
+.today-card.is-skipped, .today-card.is-holiday { border-left-color: var(--slate-border); }
+
+.today-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.today-qty-big {
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  line-height: 1.05;
+}
+
+.quick-qty-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border-ledger);
+}
+
+.stats-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media (min-width: 580px) {
+  .stats-pair { grid-template-columns: 1.15fr 0.85fr; }
+}
+
+.stat-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border-ledger);
+  border-radius: var(--radius-inner);
+  padding: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.stat-label {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Customer Profile Card (ref-ui-sheet.png inspired) */
+.profile-card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.profile-avatar-lg {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--green-tint);
+  border: 2px solid var(--green-border);
+  color: var(--green-deep);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.profile-meta-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 0.45rem 0.85rem;
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+
+/* Part 6: Quantity Timeline Strip */
+.qty-timeline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--sky-tint);
+  border: 1px solid var(--sky-border);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+/* Quantity Stepper */
+.qty-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--bg-inset);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.qty-step-btn {
+  min-width: 56px;
+  min-height: 50px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-card);
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--green-deep);
+  transition: transform 200ms var(--spring-bounce);
+}
+
+.qty-step-btn:active { transform: scale(0.9); }
+
+.qty-readout strong {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--green-deep);
+}
+
+.qty-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.qty-pill {
+  min-height: 44px;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-card);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.qty-pill.active {
+  background: var(--green-deep);
+  color: var(--ink-on-dark);
+  border-color: var(--green-deep);
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.mode-btn {
+  min-height: 48px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-inset);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0.4rem 0.6rem;
+}
+
+.mode-btn.active {
+  background: var(--green-tint);
+  border-color: var(--green-deep);
+  color: var(--green-deep);
+  font-weight: 700;
+}
+
+.date-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 520px) {
+  .date-row { grid-template-columns: 1fr 1fr; }
+}
+
+/* Visual Interactive Holiday Range Picker Calendar */
+.hol-range-picker {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0.75rem 0;
+}
+
+.hol-day-btn {
+  min-height: 44px;
+  min-width: 0;
+  border-radius: 10px;
+  border: 1px solid var(--border-ledger);
+  background: var(--bg-paper);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+}
+
+.hol-day-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.hol-day-btn.in-range {
+  background: var(--green-tint);
+  border-color: var(--green-mid);
+  color: var(--green-deep);
+}
+
+.hol-day-btn.range-edge {
+  background: var(--green-deep);
+  color: var(--ink-on-dark);
+  border-color: var(--green-deep);
+}
+
+/* Signature Tally Card Calendar */
+.tally-card-booklet {
+  background: var(--bg-card);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-inner);
+  padding: 0.85rem;
+  box-shadow: var(--shadow-card);
+  max-width: 100%;
+}
+
+.tally-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--green-deep);
+}
+
+.tally-month-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tally-month-label {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.tally-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.8rem;
+}
+
+.tally-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  margin-bottom: 4px;
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+.tally-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  background: var(--border-ledger);
+  border: 1.5px solid var(--border-strong);
+  padding: 3px;
+  border-radius: var(--radius-md);
+}
+
+.tally-cell {
+  min-height: 64px;
+  min-width: 0;
+  background: var(--bg-card);
+  color: var(--ink);
+  border: 1px solid var(--border-ledger);
+  border-radius: 6px;
+  padding: 0.25rem 0.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+.tally-cell.is-empty {
+  background: var(--bg-inset);
+  cursor: default;
+  border-style: dashed;
+  opacity: 0.55;
+}
+
+.tally-cell.is-today { box-shadow: inset 0 0 0 2px var(--mustard); }
+.tally-cell.status-delivered { background: var(--green-tint); border-color: var(--green-border); }
+.tally-cell.status-pending { background: var(--mustard-tint); border-color: var(--mustard-border); }
+.tally-cell.status-skipped { background: var(--terracotta-tint); border-color: var(--terracotta-border); }
+.tally-cell.status-holiday { background: var(--slate-tint); border-color: var(--slate-border); }
+.tally-cell.status-scheduled { background: var(--bg-paper); border-style: dashed; }
+
+.tally-day-num {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  line-height: 1;
+}
+
+.tally-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.tally-status-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+@media (max-width: 460px) {
+  .tally-cell { min-height: 58px; padding: 0.2rem 0.1rem; }
+  .tally-mark { font-size: 0.72rem; }
+  .tally-status-tag { font-size: 0.54rem; }
+}
+
+/* Monthly Bill Letterhead & Calculation Breakdown */
+.bill-letterhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 2px solid var(--green-deep);
+}
+
+.calc-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--green-deep);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.calc-strike {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+}
+
+/* Rule & Audit Lists */
+.rule-list, .audit-list { display: grid; gap: 0.65rem; }
+
+.rule-item, .audit-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.75rem 0.875rem;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-ledger);
+  border-radius: var(--radius-md);
+}
+
+.audit-item { flex-direction: column; align-items: stretch; gap: 0.35rem; }
+
+.audit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.print-bill-sheet { display: none; }
+
+@media print {
+  .app-header, .cust-nav, .modal-backdrop, .toast-region { display: none !important; }
+  .customer-shell { padding-bottom: 0; }
+  .tab-panel { display: none !important; }
+  #panel-bills { display: block !important; }
+}

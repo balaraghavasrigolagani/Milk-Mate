@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Milk Booklet — MilkMate</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('milkmate_theme_v1');
+        if (!t) {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/customer.css" />
+</head>
+<body>
+  <header class="app-header liquid-glass no-print">
+    <div class="app-header-inner">
+      <div class="header-brand">
+        <div class="header-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6v3l2 3v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3V3Z" />
+            <path d="M7 14c2-1 4 1 6 0s3-1 4 0" />
+          </svg>
+        </div>
+        <div>
+          <div class="header-title">MilkMate</div>
+          <div id="cust-header-sub" class="header-sub">Loading…</div>
+        </div>
+      </div>
+
+      <div class="header-actions" style="flex-wrap:wrap;">
+        <button id="btn-theme-toggle" type="button" class="theme-toggle" aria-label="Toggle dark mode"></button>
+        <button id="btn-cust-logout" type="button" class="btn btn-secondary btn-sm">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="customer-shell">
+    <!-- Floating Liquid Glass Bottom Tab Bar (Mobile) / Capsule Strip (Desktop) -->
+    <nav class="cust-nav liquid-glass no-print" role="tablist" aria-label="Customer sections">
+      <button type="button" class="cust-nav-btn" role="tab" data-tab="home" aria-selected="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" /></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="cust-nav-btn" role="tab" data-tab="quantity" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M5 12h14" /></svg>
+        <span>Quantity</span>
+      </button>
+      <button type="button" class="cust-nav-btn" role="tab" data-tab="holiday" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18" /></svg>
+        <span>Holiday</span>
+      </button>
+      <button type="button" class="cust-nav-btn" role="tab" data-tab="calendar" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4zM9 3v4M15 3v4M8 13l2.5 2.5L16 10" /></svg>
+        <span>Tally Card</span>
+      </button>
+      <button type="button" class="cust-nav-btn" role="tab" data-tab="bills" aria-selected="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z" /><path d="M9 8h6M9 12h6" /></svg>
+        <span>Bills &amp; Pay</span>
+      </button>
+    </nav>
+
+    <main class="cust-main">
+      <!-- Milk-Bottle Loading Skeleton (shown briefly on load) -->
+      <div id="cust-loading-skeleton" class="card bottle-skeleton-wrap" hidden>
+        <div class="bottle-skeleton" aria-hidden="true"></div>
+        <div style="flex:1;display:grid;gap:0.5rem;">
+          <div style="height:14px;width:55%;border-radius:6px;background:var(--bg-inset);"></div>
+          <div style="height:12px;width:80%;border-radius:6px;background:var(--bg-inset);"></div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 1: HOME ==================== -->
+      <section id="panel-home" class="tab-panel active" role="tabpanel">
+        <!-- Seasonal Greeting & Today's Delivery Card -->
+        <article id="today-status-card" class="card card-ledger today-card">
+          <div class="card-header">
+            <div>
+              <h1 id="home-greeting" class="card-title h-wavy">Good morning!</h1>
+              <div id="home-today-date" class="muted"></div>
+            </div>
+            <span id="home-today-badge" class="badge badge-pending">Pending</span>
+          </div>
+
+          <div class="today-top">
+            <div>
+              <div class="muted">Today’s Milk Delivery</div>
+              <div id="home-today-qty" class="today-qty-big num">1.5 L</div>
+              <div id="home-today-rate" class="muted"></div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              <button type="button" class="btn btn-secondary btn-sm" id="home-btn-change-qty">Change Quantity</button>
+              <button type="button" class="btn btn-accent btn-sm" id="home-btn-holiday">Pause / Holiday</button>
+            </div>
+          </div>
+
+          <div id="home-today-note" class="muted" style="margin-top: 0.75rem;"></div>
+
+          <div class="quick-qty-bar">
+            <span style="font-weight: 700; font-size: 0.88rem;" id="quick-tomorrow-label">Tomorrow’s milk is set:</span>
+            <button type="button" id="quick-qty-minus" class="btn btn-secondary btn-sm">− 0.5 L</button>
+            <strong id="quick-tomorrow-val" class="mono" style="min-width: 56px; text-align: center;">1.5 L</strong>
+            <button type="button" id="quick-qty-plus" class="btn btn-secondary btn-sm">+ 0.5 L</button>
+          </div>
+        </article>
+
+        <!-- Part 6: Quantity Change Timeline Strip -->
+        <div id="home-qty-timeline" class="qty-timeline-strip" hidden></div>
+
+        <!-- Running Bill with Milk-Fill Vessel & Paid Confetti -->
+        <div class="stats-pair">
+          <div id="home-bill-confetti-card" class="stat-box milk-confetti">
+            <div style="display:flex;align-items:center;gap:0.85rem;">
+              <div class="milk-vessel" aria-hidden="true">
+                <div id="home-milk-fill" class="milk-fill" style="--fill-pct: 0%;"></div>
+                <div id="home-milk-pct" class="milk-pct-label">0%</div>
+              </div>
+              <div>
+                <div class="stat-label">This Month’s Running Bill</div>
+                <div id="home-running-bill" class="stat-value num">₹0</div>
+                <div id="home-running-litres" class="muted"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-label">Net Balance Due</div>
+            <div id="home-net-due" class="stat-value num">₹0</div>
+            <div id="home-advance-note" class="muted"></div>
+          </div>
+        </div>
+
+        <!-- Weekly Statement & Bill Lock Card -->
+        <article class="card card-ledger" id="home-weekly-card">
+          <div class="card-header" style="flex-wrap:wrap;">
+            <div>
+              <h2 class="card-title">This Week’s Statement &amp; Lock</h2>
+              <div id="home-week-range" class="muted"></div>
+            </div>
+            <span id="home-week-badge" class="badge badge-pending">Pending</span>
+          </div>
+          <div id="home-week-summary" style="display:grid;gap:0.45rem;margin-bottom:0.85rem;"></div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+            <button type="button" id="btn-week-looks-correct" class="btn btn-primary btn-sm">✓ Looks Correct (Lock Week)</button>
+            <button type="button" id="btn-week-report-problem" class="btn btn-danger-outline btn-sm">Report a Problem</button>
+          </div>
+        </article>
+
+        <!-- Customer Profile Card (ref-ui-sheet.png inspired) -->
+        <article class="card">
+          <div class="card-header">
+            <h2 class="card-title">Customer Profile</h2>
+            <button type="button" id="btn-edit-profile" class="btn btn-primary btn-sm">Edit Profile</button>
+          </div>
+          <div class="profile-card-grid">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:0.35rem;">
+              <div class="profile-avatar-lg" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0"/></svg>
+              </div>
+              <strong id="prof-name">—</strong>
+              <span class="badge badge-delivered">Active</span>
+            </div>
+            <div class="profile-meta-list" id="prof-meta-list"></div>
+          </div>
+        </article>
+
+        <!-- Delivery Note for Padma -->
+        <article class="card">
+          <div class="card-header">
+            <h2 class="card-title">Delivery Note for Padma</h2>
+          </div>
+          <form id="form-delivery-note" style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:flex-end;" novalidate>
+            <div class="field" style="flex:1;min-width:190px;margin-bottom:0;">
+              <label for="input-delivery-note">Instructions (e.g. Leave at gate, Ring bell)</label>
+              <input id="input-delivery-note" class="input" type="text" maxlength="120" placeholder="e.g. Leave at gate" />
+            </div>
+            <button type="submit" class="btn btn-primary">Save Note</button>
+          </form>
+        </article>
+
+        <!-- Upcoming Schedule Rules -->
+        <article class="card">
+          <div class="card-header">
+            <h2 class="card-title">Upcoming Schedule Rules</h2>
+          </div>
+          <div id="home-upcoming-list" class="rule-list"></div>
+        </article>
+      </section>
+
+      <!-- ==================== TAB 2: QUANTITY & EXTRA MILK ==================== -->
+      <section id="panel-quantity" class="tab-panel" role="tabpanel">
+        <article class="card card-ledger">
+          <div class="card-header">
+            <h1 class="card-title h-wavy">Change Daily Milk Quantity</h1>
+            <span id="qty-default-badge" class="badge badge-neutral"></span>
+          </div>
+
+          <div id="qty-cutoff-banner" class="notice notice-warn" style="margin-bottom: 1rem;"></div>
+
+          <form id="form-qty-change" novalidate>
+            <div class="field">
+              <label>Select Quantity (0.5 L steps, max 20 L)</label>
+              <div class="qty-stepper">
+                <button type="button" id="qty-minus" class="qty-step-btn" aria-label="Decrease 0.5 litres">−</button>
+                <div class="qty-readout">
+                  <strong id="qty-display-val" class="num">1.5</strong> <span>L</span>
+                </div>
+                <button type="button" id="qty-plus" class="qty-step-btn" aria-label="Increase 0.5 litres">+</button>
+              </div>
+              <div id="qty-quick-pills" class="qty-pills"></div>
+            </div>
+
+            <div class="field">
+              <label>When should this apply?</label>
+              <div class="mode-switch">
+                <button type="button" id="qty-mode-ongoing" class="mode-btn active">Tomorrow onward</button>
+                <button type="button" id="qty-mode-range" class="mode-btn">Specific date range</button>
+              </div>
+            </div>
+
+            <div class="date-row">
+              <div class="field" id="wrap-qty-from">
+                <label for="qty-from-date">From Date</label>
+                <input id="qty-from-date" class="input" type="date" required />
+                <span id="err-qty-from" class="field-error" role="alert"></span>
+              </div>
+              <div id="qty-to-wrap" class="field" hidden>
+                <label for="qty-to-date">To Date</label>
+                <input id="qty-to-date" class="input" type="date" />
+                <span id="err-qty-to" class="field-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="qty-note">Note for Padma (optional)</label>
+              <input id="qty-note" class="input" type="text" placeholder="e.g. Guests visiting" />
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Save Quantity Schedule</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2 class="card-title">Request One-Time Extra Milk</h2>
+          </div>
+          <p class="muted" style="margin-bottom:0.85rem;">Add extra litres for a festival, puja, or guests on one specific date.</p>
+          <form id="form-extra-milk" novalidate>
+            <div class="date-row">
+              <div class="field" id="wrap-extra-date">
+                <label for="extra-date">Festival / Guest Date</label>
+                <input id="extra-date" class="input" type="date" required />
+                <span id="err-extra-date" class="field-error" role="alert"></span>
+              </div>
+              <div class="field" id="wrap-extra-qty">
+                <label for="extra-litres">Extra Litres (0.5L steps)</label>
+                <input id="extra-litres" class="input mono" type="number" step="0.5" min="0.5" max="20" value="1" required />
+                <span id="err-extra-qty" class="field-error" role="alert"></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="extra-note">Note for Padma (optional)</label>
+              <input id="extra-note" class="input" type="text" placeholder="e.g. Sankranti / Puja guests" />
+            </div>
+            <button type="submit" class="btn btn-accent btn-block">Add One-Time Extra Milk</button>
+          </form>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2 class="card-title">Your Quantity &amp; Extra Milk Rules</h2>
+          </div>
+          <div id="qty-rules-list" class="rule-list"></div>
+        </article>
+      </section>
+
+      <!-- ==================== TAB 3: HOLIDAY REQUEST (CALENDAR PICKER) ==================== -->
+      <section id="panel-holiday" class="tab-panel" role="tabpanel">
+        <article class="card card-ledger">
+          <div class="card-header">
+            <h1 class="card-title h-wavy">Holiday Request</h1>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--green-deep)" stroke-width="2" aria-hidden="true">
+              <rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/><path d="M4 13h16"/>
+            </svg>
+          </div>
+
+          <div id="holiday-cutoff-banner" class="notice notice-info" style="margin-bottom: 0.85rem;"></div>
+
+          <!-- Visual Interactive Range Picker (Tap Start, Tap End) -->
+          <div style="margin-bottom: 0.75rem;">
+            <strong style="font-size:0.9rem;">Quick Tap Calendar (tap start date, then end date):</strong>
+            <div id="hol-range-picker" class="hol-range-picker" aria-label="Holiday visual date range picker"></div>
+          </div>
+
+          <form id="form-holiday" novalidate>
+            <div class="date-row">
+              <div class="field" id="wrap-hol-from">
+                <label for="hol-from-date">From Date</label>
+                <div class="field-control-wrap">
+                  <input id="hol-from-date" class="input" type="date" required />
+                  <span class="field-valid-tick" aria-hidden="true">✓</span>
+                </div>
+                <span id="err-hol-from" class="field-error" role="alert"></span>
+              </div>
+              <div class="field" id="wrap-hol-to">
+                <label for="hol-to-date">To Date</label>
+                <div class="field-control-wrap">
+                  <input id="hol-to-date" class="input" type="date" required />
+                  <span class="field-valid-tick" aria-hidden="true">✓</span>
+                </div>
+                <span id="err-hol-to" class="field-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="hol-note">Reason / Note (optional)</label>
+              <input id="hol-note" class="input" type="text" placeholder="e.g. Out of station" />
+            </div>
+
+            <div id="holiday-preview-box" class="notice" style="margin-bottom: 1rem;"></div>
+
+            <button type="submit" class="btn btn-primary btn-block">Submit Holiday Request</button>
+          </form>
+
+          <!-- Reusable Success State Banner (green tick over leaves) -->
+          <div id="hol-success-slot" style="margin-top: 1rem;" hidden></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2 class="card-title">Scheduled Holidays</h2>
+          </div>
+          <div id="holiday-rules-list" class="rule-list"></div>
+        </article>
+      </section>
+
+      <!-- ==================== TAB 4: TALLY CARD CALENDAR ==================== -->
+      <section id="panel-calendar" class="tab-panel" role="tabpanel">
+        <article class="tally-card-booklet">
+          <div class="tally-toolbar">
+            <div>
+              <h1 class="card-title h-wavy">Monthly Milk Tally Card</h1>
+              <div class="muted">Tap any day to inspect or report an issue</div>
+            </div>
+            <div class="tally-month-nav">
+              <button type="button" id="cal-prev-month" class="btn btn-secondary btn-sm" aria-label="Previous month">◀</button>
+              <div id="cal-month-label" class="tally-month-label"></div>
+              <button type="button" id="cal-next-month" class="btn btn-secondary btn-sm" aria-label="Next month">▶</button>
+            </div>
+          </div>
+
+          <div class="tally-legend" aria-label="Calendar status legend">
+            <span class="badge badge-delivered">✓ Delivered</span>
+            <span class="badge badge-pending">• Pending</span>
+            <span class="badge badge-overdue">✕ Skipped</span>
+            <span class="badge badge-holiday">HOL Holiday</span>
+          </div>
+
+          <div class="tally-weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div id="tally-calendar-grid" class="tally-grid"></div>
+        </article>
+      </section>
+
+      <!-- ==================== TAB 5: MONTHLY BILL & PASSBOOK ==================== -->
+      <section id="panel-bills" class="tab-panel" role="tabpanel">
+        <div id="passbook-summary-strip" class="stats-pair" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));"></div>
+
+        <!-- Monthly Bill Letterhead Card (ref-ui-sheet.png inspired) -->
+        <article class="card card-ledger">
+          <div class="bill-letterhead">
+            <div style="display:flex;align-items:center;gap:0.65rem;">
+              <div style="width:44px;height:44px;border-radius:12px;background:var(--green-tint);border:1.5px solid var(--green-border);color:var(--green-deep);display:grid;place-items:center;" aria-hidden="true">
+                <svg width="26" height="24" viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 10c0-3 3-5 8-5s8 2 8 5v6c0 4-3 7-8 7s-8-3-8-7v-6Z"/><circle cx="13" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/></svg>
+              </div>
+              <div>
+                <h1 class="card-title" style="font-size:1.28rem;">MilkMate Monthly Bill</h1>
+                <div class="tagline-script" style="font-size:1.05rem;">Fresh Milk. Honest Records. Happy Homes.</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;" class="no-print">
+              <label for="bill-month-select" class="sr-only">Select Month</label>
+              <select id="bill-month-select" class="select" style="width:auto;"></select>
+              <button type="button" id="btn-download-bill-pdf" class="btn btn-primary btn-sm">Download PDF</button>
+            </div>
+          </div>
+
+          <div id="bill-summary-grid" class="stats-pair" style="margin-bottom: 1rem;"></div>
+
+          <div class="milk-pour-wrap" style="margin-bottom: 1rem;">
+            <div class="milk-vessel" aria-hidden="true">
+              <div id="bill-milk-fill" class="milk-fill" style="--fill-pct: 0%;"></div>
+              <div id="bill-milk-pct" class="milk-pct-label">0%</div>
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div id="bill-pour-title" style="font-weight: 700;"></div>
+              <div id="bill-pour-sub" class="muted"></div>
+            </div>
+          </div>
+
+          <!-- Part 6: Expandable "How your bill was calculated" panel -->
+          <details class="calc-details" style="margin-bottom:1rem;padding:0.65rem 0.85rem;background:var(--bg-paper);border:1px solid var(--border-ledger);border-radius:12px;">
+            <summary>How your bill was calculated (Litres × Rate, Holidays struck out)</summary>
+            <div id="bill-calc-list" style="display:grid;gap:0.35rem;margin-top:0.5rem;font-size:0.88rem;"></div>
+          </details>
+
+          <h3 style="font-size:1rem;margin-bottom:0.5rem;">Weekly Statements (Confirmed Weeks Sum = Final Bill)</h3>
+          <div id="bill-weeks-list" class="rule-list" style="margin-bottom:1rem;"></div>
+
+          <!-- Pay Now Sheet (UPI QR + upi:// Deep Link) -->
+          <div id="cust-upi-pay-box" class="notice notice-info no-print" style="margin-bottom:1rem;flex-wrap:wrap;align-items:center;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap;">
+              <div id="cust-upi-qr-slot" style="background:#FFFFFF;padding:6px;border-radius:8px;border:1px solid var(--border-strong);"></div>
+              <div>
+                <strong>Pay Padma via UPI</strong>
+                <div id="cust-upi-info" class="muted"></div>
+                <a id="cust-upi-deeplink" href="#" class="btn btn-primary btn-sm" style="margin-top:0.4rem;">Pay Now in UPI App</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Litres</th>
+                  <th>Rate</th>
+                  <th>Amount</th>
+                  <th class="no-print">Action</th>
+                </tr>
+              </thead>
+              <tbody id="bill-breakdown-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Payment Passbook -->
+        <article class="card no-print">
+          <div class="card-header" style="flex-wrap:wrap;">
+            <h2 class="card-title">Payment Passbook</h2>
+            <label for="cust-passbook-mode-filter" class="sr-only">Filter by mode</label>
+            <select id="cust-passbook-mode-filter" class="select" style="width:auto;min-height:44px;"></select>
+          </div>
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Debit (Bill)</th>
+                  <th>Credit (Paid)</th>
+                  <th>Balance</th>
+                  <th>Receipt</th>
+                </tr>
+              </thead>
+              <tbody id="cust-passbook-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Disputes & Change Log -->
+        <article class="card no-print">
+          <div class="card-header">
+            <h2 class="card-title">Flagged Entries (Disputes)</h2>
+          </div>
+          <div id="cust-disputes-list" class="audit-list"></div>
+        </article>
+
+        <article class="card no-print">
+          <div class="card-header">
+            <h2 class="card-title">Transparent Change Log (Audit Trail)</h2>
+          </div>
+          <div id="cust-audit-list" class="audit-list"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Printable Receipt Area -->
+  <section id="cust-print-receipt" class="print-bill-sheet" aria-hidden="true"></section>
+
+  <!-- Edit Profile Modal (ref-ui-sheet.png) -->
+  <div id="modal-edit-profile" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-prof-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="edit-prof-title" class="card-title">Edit Customer Profile</h2>
+        <button type="button" id="edit-prof-close" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <form id="form-edit-profile" novalidate>
+        <div class="field" id="wrap-prof-name">
+          <label for="prof-edit-name">Full Name</label>
+          <div class="field-control-wrap">
+            <input id="prof-edit-name" class="input" type="text" required />
+            <span class="field-valid-tick" aria-hidden="true">✓</span>
+          </div>
+          <span id="err-prof-name" class="field-error" role="alert"></span>
+        </div>
+        <div class="field" id="wrap-prof-phone">
+          <label for="prof-edit-phone">10-Digit Mobile (6–9)</label>
+          <div class="field-control-wrap">
+            <input id="prof-edit-phone" class="input mono" type="tel" maxlength="10" required />
+            <span class="field-valid-tick" aria-hidden="true">✓</span>
+          </div>
+          <span id="err-prof-phone" class="field-error" role="alert"></span>
+        </div>
+        <div class="field" id="wrap-prof-email">
+          <label for="prof-edit-email">Email (Optional)</label>
+          <div class="field-control-wrap">
+            <input id="prof-edit-email" class="input" type="email" />
+            <span class="field-valid-tick" aria-hidden="true">✓</span>
+          </div>
+          <span id="err-prof-email" class="field-error" role="alert"></span>
+        </div>
+        <div class="field" id="wrap-prof-address">
+          <label for="prof-edit-address">Address / Flat</label>
+          <div class="field-control-wrap">
+            <input id="prof-edit-address" class="input" type="text" required />
+            <span class="field-valid-tick" aria-hidden="true">✓</span>
+          </div>
+          <span id="err-prof-address" class="field-error" role="alert"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Day Detail / Dispute Modal -->
+  <div id="day-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="day-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="day-modal-title" class="card-title">Day Entry</h2>
+        <button type="button" id="day-modal-close" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div id="day-modal-body" style="margin-bottom: 1rem;"></div>
+      <form id="form-dispute" novalidate>
+        <input type="hidden" id="dispute-date-input" />
+        <div class="field" id="wrap-dispute-note">
+          <label for="dispute-note-input">Something looks wrong? Describe the issue (5–200 chars)</label>
+          <textarea id="dispute-note-input" class="textarea" placeholder="e.g. We only received 1.0L on this morning, not 1.5L." required></textarea>
+          <span id="err-dispute-note" class="field-error" role="alert"></span>
+        </div>
+        <button type="submit" class="btn btn-danger btn-block">Submit Problem Report</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Weekly Report Problem Modal -->
+  <div id="week-problem-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="week-problem-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="week-problem-title" class="card-title">Report Weekly Statement Problem</h2>
+        <button type="button" id="week-problem-close" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <form id="form-week-problem" novalidate>
+        <div class="field">
+          <label for="week-problem-date">Which Day in This Week?</label>
+          <select id="week-problem-date" class="select" required></select>
+        </div>
+        <div class="field" id="wrap-week-problem-note">
+          <label for="week-problem-note">What looks wrong? (5–200 characters)</label>
+          <textarea id="week-problem-note" class="textarea" placeholder="e.g. Friday was holiday, should not be billed." required></textarea>
+          <span id="err-week-problem-note" class="field-error" role="alert"></span>
+        </div>
+        <button type="submit" class="btn btn-danger btn-block">Flag Problem &amp; Pause Week Lock</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- In-Page Confirmation Modal -->
+  <div id="cust-confirm-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cust-confirm-title">
+    <div class="modal-dialog" style="max-width: 420px;">
+      <div class="modal-header">
+        <h2 id="cust-confirm-title" class="card-title">Confirm Delete</h2>
+        <button type="button" id="cust-confirm-close" class="modal-close" aria-label="Close">✕</button>
+      </div>
+      <p id="cust-confirm-msg" style="margin-bottom: 1.25rem;"></p>
+      <div style="display:flex;gap:0.65rem;justify-content:flex-end;flex-wrap:wrap;">
+        <button type="button" id="cust-confirm-cancel" class="btn btn-secondary">Keep It</button>
+        <button type="button" id="cust-confirm-ok" class="btn btn-danger">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region no-print" aria-live="polite">
+    <div id="cust-toast" class="toast"></div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/billing.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/customer.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>
