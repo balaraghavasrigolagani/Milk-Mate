@@ -45,3 +45,14 @@ MilkMate is a frontend-only milk delivery management and monthly billing web app
 - **Admin Dashboard & Route Flow (`admin.html`, `js/admin.js`):** Collapsible dairy-green sidebar (converting to 5-item floating bottom bar + "More" sheet on mobile), 5 tappable counting stat cards, interactive pure-SVG Business Overview chart (Week/Month toggle + hover tooltip), Recent Activity feed, Top Customers bars, SVG route progress ring & filling milk can, and 50-home management with ageing indicators.
 - **Customer Tally Book & Passbook (`customer.html`, `js/customer.js`):** Seasonal greeting, customer profile card with modal editor, visual quantity timeline strip, visual tap-start/tap-end holiday range picker with savings readout, tally-card calendar with suitcase & quantity markers, letterhead monthly bill with expandable day-by-day explanation & PDF print view, Weekly Statement Lock, multi-mode Payments Passbook (`MM-2026-XXXX` receipts + UPI QR), and cow-illustrated empty/success states.
 - **Rule-Based MilkMate Assistant (`js/assistant.js`):** Floating chat drawer with quick-reply chips reading live arrays for both Customer and Admin.
+## 🌐 Live Project
+
+**Live Website:** https://flat-violet-dw5jzvgl.edgeone.dev/
+
+## 📸 Screenshots & Dashboards
+
+### Admin Dashboard
+[Click here to view Admin Dashboard](PASTE_YOUR_ADMIN_LINK_HERE)
+
+### Customer Dashboard
+[Click here to view Customer Dashboard](PASTE_YOUR_CUSTOMER_LINK_HERE)
