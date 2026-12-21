@@ -56,3 +56,48 @@ MilkMate is a frontend-only milk delivery management and monthly billing web app
 
 ### Customer Dashboard
 [Click here to view Customer Dashboard](PASTE_YOUR_CUSTOMER_LINK_HERE)
+## 📸 Application Screenshots
+
+### 1. Login Page
+
+![MilkMate Login Page](screenshots/login-page.webp)
+
+### 2. Admin Dashboard
+
+The admin dashboard provides an overview of customers, daily deliveries, revenue, pending payments and business activity.
+
+![MilkMate Admin Dashboard](screenshots/milkmate-admin-dashboard.webp)
+
+### 3. Customer Dashboard – Holiday Management
+
+Customers can request holidays, select date ranges and view their estimated savings.
+
+![MilkMate Customer Dashboard](screenshots/milkmate-customer-dashboard.webp)
+
+---
+
+## 🌐 Live Demo
+
+Experience MilkMate here:
+
+🔗 https://flat-violet-dw5jzvgl.edgeone.dev/
+
+## 🛠️ Technologies Used
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Browser LocalStorage
+
+## 🚀 How to Run
+
+1. Clone this repository.
+2. Open the MilkMate folder in VS Code.
+3. Open `index.html` in your browser.
+4. Alternatively, use the VS Code Live Server extension.
+
+## 👨‍💻 Developer
+
+**Bala Raghava Sri**
+
+GitHub: https://github.com/balaraghavasrigolagani
