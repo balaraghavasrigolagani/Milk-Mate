@@ -51,12 +51,7 @@ MilkMate is a frontend-only milk delivery management and monthly billing web app
 
 ## 📸 Screenshots & Dashboards
 
-### Admin Dashboard
-[Click here to view Admin Dashboard](PASTE_YOUR_ADMIN_LINK_HERE)
 
-### Customer Dashboard
-[Click here to view Customer Dashboard](PASTE_YOUR_CUSTOMER_LINK_HERE)
-## 📸 Application Screenshots
 
 ### 1. Login Page
 
